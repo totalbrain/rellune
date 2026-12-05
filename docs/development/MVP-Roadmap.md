@@ -12,6 +12,8 @@
 
 ## 3. Canonical Data Model
 
+**Status:** Design complete; implementation validation continues in stages 4 and 5.
+
 - User / Account / Provider.
 - Conversation / Message / Branch.
 - Attachment / Artifact.
