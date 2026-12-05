@@ -1,7 +1,7 @@
 # Rellune — Import and Export Architecture
 
-**Status:** Draft for review  
-**Decision status:** Proposed; adapters not yet implemented
+**Status:** Current baseline
+**Decision status:** Baseline for MVP implementation; adapters not yet implemented
 
 ## Pipeline
 

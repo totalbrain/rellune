@@ -69,4 +69,4 @@ The MVP is ready for validation when:
 
 This document is the current MVP scope baseline. Any addition to the out-of-scope list, removal of an acceptance criterion, or change of initial providers requires an explicit product decision and a corresponding ADR or documented revision. Architecture documents may refine implementation details but must not silently expand this scope.
 
-See [Product & Engineering Handoff](../product-handoff.md) for the initial project context. See [MVP Roadmap](../development/MVP-Roadmap.md) for the implementation sequence.
+See [Product & Engineering Handoff](../product-handoff.md) for the initial project context. See [Release Boundaries](Release-Boundaries.md) for MVP/V1/Future scope. See [MVP Roadmap](../development/MVP-Roadmap.md) for the implementation sequence.

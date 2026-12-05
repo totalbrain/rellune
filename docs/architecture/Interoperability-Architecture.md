@@ -1,6 +1,6 @@
 # Rellune — Interoperability Architecture
 
-**Status:** Draft for review  
+**Status:** Current baseline
 **Version:** 0.1  
 **Date:** December 5, 2026  
 **Decision status:** Proposed; not yet approved
@@ -75,7 +75,7 @@ External protocols must call application services, never internal tables or prov
 
 ## 5. Canonical model and preservation
 
-The canonical model represents Rellune concepts such as users/accounts, providers, conversations, messages, branches, attachments/artifacts, projects, tags, tool calls, and provenance. Its exact schema is defined separately in `Canonical-Data-Model.md` when that design is produced.
+The canonical model represents Rellune concepts such as users/accounts, providers, conversations, messages, branches, attachments/artifacts, projects, tags, tool calls, import runs, and provenance. The MVP semantic contract is defined in `Canonical-Data-Model.md`; the physical schema remains an implementation detail.
 
 The model must remain independent of MCP, A2A, OpenAPI, and any provider. A serialized representation may use versioned JSON Schema, but JSON Schema is a validation/contract mechanism, not the domain model itself.
 

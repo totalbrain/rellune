@@ -1,38 +1,67 @@
 # Rellune — MVP Roadmap
 
-**Status:** Draft for review  
+**Status:** Current baseline
 **Basis:** Product Definition and current repository handoff
 
-## Milestone 1 — Baseline design
+## 2. Product & Architecture Baseline
 
-- Review and approve the product scope.
-- Finalize the canonical entities and preservation rules.
-- Define adapter and import-run contracts.
-- Choose the simplest suitable local persistence and search approach.
+- Final MVP scope document.
+- Logical system architecture.
+- MVP, V1, and Future boundaries.
+- Decision records and documentation consistency checks.
 
-## Milestone 2 — Import foundation
+## 3. Canonical Data Model
 
-- Add sanitized ChatGPT fixtures and adapter.
-- Add sanitized Grok fixtures and adapter.
-- Implement validation, normalization, warnings, and duplicate detection.
-- Add import summaries and failure cases.
+- User / Account / Provider.
+- Conversation / Message / Branch.
+- Attachment / Artifact.
+- Project / Tag.
+- Source metadata / Provenance.
+- Tool calls and provider-specific data.
+- Versioning and schema evolution.
 
-## Milestone 3 — Archive and retrieval
+## 4. Import & Normalization
 
-- Persist canonical records and provenance.
-- Add full-text search and basic filters.
-- Add conversation browsing, projects, and tags.
-- Add attachment/artifact references according to the agreed retention policy.
+- Inspect the real ChatGPT export format.
+- Inspect the real Grok export format.
+- Design provider adapters.
+- Validation and error handling.
+- Idempotency and duplicate detection.
+- Preserve information that cannot be normalized.
 
-## Milestone 4 — Export and validation
+## 5. Technology & Runtime Architecture
 
-- Implement versioned normalized archive export.
-- Add round-trip and idempotency tests.
-- Document intentional information loss.
-- Document privacy, deletion, and data portability behavior.
+- Backend and frontend.
+- Database and search.
+- File/object storage.
+- API and application services.
+- Cost and deployment feasibility.
+- Select the simplest architecture suitable for the MVP.
 
-## MVP acceptance criteria
+## 6. Development Plan
 
-The MVP can import representative ChatGPT and Grok exports, preserve required provenance, avoid silent duplicates, support search and organization, export a usable normalized archive, and pass automated validation and round-trip tests.
+- Define epics and tasks.
+- Map dependency order.
+- Define acceptance criteria for each capability.
+- Define essential tests.
+- Prepare the implementation plan for Codex.
 
-MCP, A2A, public API, live synchronization, knowledge graphs, and AI memory integration remain future work unless the scope is explicitly changed through an ADR.
+## 7. MVP Implementation & Validation
+
+- Implement import.
+- Implement persistence.
+- Implement search and browsing.
+- Implement project and tag management.
+- Implement export.
+- Test with real and large archives.
+
+## Working rules
+
+- Do not expand the MVP without a documented product decision.
+- Do not remove prior decisions without recording the reason.
+- Keep documentation ahead of code only where it provides implementation-ready design or technical specifications.
+- Evaluate technology by cost, complexity, maintainability, and product value.
+- Every stage must produce a concrete, reusable output.
+- Automate execution wherever practical to minimize manual interaction.
+
+MCP and A2A remain outside the executable MVP unless the scope is explicitly changed through an ADR.

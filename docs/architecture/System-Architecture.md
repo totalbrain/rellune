@@ -1,11 +1,11 @@
 # Rellune — System Architecture
 
-**Status:** Draft for review  
-**Decision status:** Proposed; not yet approved
+**Status:** Current baseline
+**Decision status:** Baseline for MVP implementation; implementation choices remain open where noted
 
 ## Scope
 
-This document describes the logical MVP architecture. It does not select a final programming language, database, deployment model, or hosting provider.
+This document defines the logical architecture baseline for the MVP. It does not select a programming language, database engine, UI framework, or hosting provider. The MVP is local-first: imported data and indexes are stored locally, and no remote service or public API is required.
 
 ## Logical flow
 
@@ -13,22 +13,24 @@ This document describes the logical MVP architecture. It does not select a final
 Provider export
       |
       v
-Importer / provider adapter
+Provider adapter (provider-specific)
       |
       v
-Validation and normalization
+Import application service
+  validate -> normalize -> preserve provenance -> detect duplicates
       |
       v
-Canonical domain model
-      |-------------+-------------+
-      v             v             v
-  Persistence     Search       Archive export
+Canonical domain model (provider-independent)
+      |----------------+------------------+
+      v                v                  v
+ Local persistence  Search index      Versioned export
       |
       v
-Browse / filter / tag / project services
+Query and organization services
+  browse / filter / tag / project / delete
       |
       v
-User interface or minimal application API
+Local user interface
 ```
 
 ## Component responsibilities
@@ -40,14 +42,34 @@ User interface or minimal application API
 | Canonical model | Represent provider-independent conversations, messages, branches, artifacts, projects, tags, and provenance. |
 | Persistence | Store canonical records and privacy-controlled source data. |
 | Search index | Provide full-text search and filters across authorized records. |
-| Application services | Own use cases such as import, search, browse, organize, and export. |
-| UI/API boundary | Translate user or client requests without owning domain rules. |
+| Application services | Own import, search, browse, organize, export, and deletion use cases. |
+| Local user interface | Present application services without owning domain or provider rules. |
 
-External protocols and future provider integrations must use application services rather than internal storage structures.
+Provider adapters may depend on provider-specific formats only. Search indexes are derived data and never the source of truth. Export reads canonical records and provenance through application services. Future protocols and provider integrations must use application services rather than internal storage structures.
+
+## Runtime and trust boundaries
+
+- Imported archives and conversation content are untrusted input. Parsing, validation, and size/resource limits happen before persistence.
+- The canonical store is the source of truth; indexes, previews, and export bundles are rebuildable or replaceable derived data.
+- Privacy and deletion are enforced across canonical records, search indexes, retained source data, and derived artifacts.
+- No network listener, remote synchronization, external authorization flow, or multi-tenant boundary is required for the MVP.
+
+## MVP service contracts
+
+The first implementation should expose internal application-service contracts for:
+
+1. `importArchive(provider, input, options) -> ImportSummary`;
+2. `search(query, filters) -> SearchResults`;
+3. `browseConversation(id) -> ConversationView`;
+4. `organize(id, project/tag changes) -> OrganizationResult`;
+5. `exportArchive(selection, formatVersion) -> ExportReport`; and
+6. `deleteData(scope) -> DeletionReport`.
+
+These are internal use-case boundaries, not a commitment to a public HTTP API. The exact programming-language types remain an implementation concern.
 
 ## MVP boundaries
 
-The MVP requires local persistence, full-text search, deterministic import, and archive export. It does not require public APIs, remote multi-tenant deployment, live synchronization, MCP, A2A, or AI context injection. Those are follow-on decisions.
+The MVP requires local persistence, full-text search, deterministic import, duplicate detection, organization, deletion, and versioned archive export. It does not require a public API, remote multi-tenant deployment, live synchronization, MCP, A2A, knowledge graphs, AI memory synchronization, cross-provider context injection, or remote agent workflows. Those are follow-on capabilities.
 
 ## Cross-cutting requirements
 
