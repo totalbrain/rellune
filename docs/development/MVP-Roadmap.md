@@ -56,6 +56,8 @@
 
 ## 7. MVP Implementation & Validation
 
+**Status:** In progress; local CLI and synthetic end-to-end validation are implemented.
+
 - Implement import.
 - Implement persistence.
 - Implement search and browsing.

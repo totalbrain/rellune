@@ -1,0 +1,80 @@
+from __future__ import annotations
+
+import argparse
+import json
+from dataclasses import asdict
+from pathlib import Path
+from typing import Any
+
+from .pipeline import ImportPipeline
+from .persistence import SQLiteRepository
+from .search import SearchService
+
+
+def _read_json(path: str) -> Any:
+    with Path(path).open("r", encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def _repository(args: argparse.Namespace) -> SQLiteRepository:
+    return SQLiteRepository(args.database)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="rellune", description="Local Rellune archive harness")
+    parser.add_argument("--database", default="archive.sqlite3", help="SQLite archive path")
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    import_command = commands.add_parser("import", help="Import a provider export")
+    import_command.add_argument("provider", choices=("chatgpt", "grok"))
+    import_command.add_argument("input", help="JSON export path")
+
+    search_command = commands.add_parser("search", help="Search active canonical records")
+    search_command.add_argument("query")
+    search_command.add_argument("--provider")
+    search_command.add_argument("--account", default="local-account")
+    search_command.add_argument("--limit", type=int, default=20)
+
+    browse_command = commands.add_parser("browse", help="Browse one canonical conversation")
+    browse_command.add_argument("conversation_id")
+
+    commands.add_parser("rebuild", help="Rebuild the FTS5 projection")
+    commands.add_parser("validate", help="Validate canonical archive relationships")
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    repository = _repository(args)
+    try:
+        if args.command == "import":
+            summary = ImportPipeline(repository=repository).import_document(
+                args.provider, _read_json(args.input), input_name=args.input
+            )
+            print(json.dumps(asdict(summary), ensure_ascii=False, sort_keys=True))
+            return 0 if summary.status == "completed" else 1
+        if args.command == "search":
+            hits = SearchService(repository).search(
+                args.query, account_id=args.account, provider=args.provider, limit=args.limit
+            )
+            print(json.dumps([asdict(hit) for hit in hits], ensure_ascii=False, sort_keys=True))
+            return 0
+        if args.command == "browse":
+            conversation = SearchService(repository).browse_conversation(args.conversation_id)
+            if conversation is None:
+                print(json.dumps({"error": "conversation not found"}))
+                return 1
+            print(json.dumps(asdict(conversation), ensure_ascii=False, sort_keys=True))
+            return 0
+        if args.command == "rebuild":
+            print(json.dumps({"indexed_messages": SearchService(repository).rebuild()}))
+            return 0
+        errors = ImportPipeline(repository=repository).validate()
+        print(json.dumps({"errors": errors}, ensure_ascii=False, sort_keys=True))
+        return 0 if not errors else 1
+    finally:
+        repository.close()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

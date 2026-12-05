@@ -35,9 +35,8 @@ docs/
 
 ## Status
 
-Current phase: stage 6 (development plan) complete; stage 4 import and
-normalization is implemented as a local Python package, and stage 7
-implementation is ready to begin.
+Current phase: stage 7 implementation and validation; canonical persistence,
+FTS5 search, and the first local integration harness are implemented.
 
 Initial providers: ChatGPT and Grok.
 
@@ -71,6 +70,13 @@ Run the stage 4 tests from this directory with:
 
 ```text
 python -m unittest discover -s tests -v
+```
+
+Run the local stage 7 harness after installing the package:
+
+```text
+python -m rellune_importer.cli --database archive.sqlite3 search "keyword"
+python -m rellune_importer.cli --database archive.sqlite3 rebuild
 ```
 
 Fixtures in tests are sanitized and synthetic. Real exports must remain outside the repository.
