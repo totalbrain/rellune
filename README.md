@@ -1,6 +1,6 @@
-# Chatbus
+# Rellune
 
-Chatbus is a provider-independent archive for preserving, organizing, searching, understanding, and eventually transferring AI conversation histories.
+Rellune is the codename for a provider-independent archive for preserving, organizing, searching, understanding, and eventually transferring AI conversation histories.
 
 ## MVP direction
 
@@ -18,7 +18,7 @@ The MVP should establish a durable foundation for:
 
 ```text
 docs/
-  product-handoff.md   Product scope, MVP definition, and architecture direction
+  product-handoff.md   Project Rellune scope, MVP definition, and architecture direction
 ```
 
 ## Status

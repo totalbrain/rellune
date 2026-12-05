@@ -1,4 +1,4 @@
-# Chatbus — Product & Engineering Handoff
+# Rellune — Product & Engineering Handoff
 
 **Version:** 1.0  
 **Date:** December 4, 2026  
@@ -7,7 +7,7 @@
 
 ## Product summary
 
-Chatbus helps users preserve, organize, search, understand, and eventually transfer their interaction histories with AI assistants. The product treats conversations as durable user-owned knowledge rather than provider-locked chat logs.
+Rellune helps users preserve, organize, search, understand, and eventually transfer their interaction histories with AI assistants. The project treats conversations as durable user-owned knowledge rather than provider-locked chat logs. The public product name remains undecided; `Rellune` is currently the project codename.
 
 ## Problem
 
@@ -58,4 +58,4 @@ Provider-specific parsing should be isolated and testable. The canonical model s
 
 ## Long-term vision
 
-Chatbus may evolve into provider-agnostic personal knowledge infrastructure for conversation portability, knowledge consolidation, cross-platform context continuity, AI memory management, and developer integrations. These are intentionally outside the MVP commitment.
+Rellune may evolve into provider-agnostic personal knowledge infrastructure for conversation portability, knowledge consolidation, cross-platform context continuity, AI memory management, and developer integrations. These are intentionally outside the MVP commitment.
