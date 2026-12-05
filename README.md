@@ -35,8 +35,9 @@ docs/
 
 ## Status
 
-Current phase: stage 7 implementation and validation; canonical persistence,
-FTS5 search, and the first local integration harness are implemented.
+Current phase: stage 7 implementation and validation; slices through E6 are
+implemented: durable import, FTS5 search/browse/rebuild, organization,
+versioned export, deletion, and local backup.
 
 Initial providers: ChatGPT and Grok.
 
@@ -77,6 +78,15 @@ Run the local stage 7 harness after installing the package:
 ```text
 python -m rellune_importer.cli --database archive.sqlite3 search "keyword"
 python -m rellune_importer.cli --database archive.sqlite3 rebuild
+python -m rellune_importer.cli --database archive.sqlite3 project "Launch"
+python -m rellune_importer.cli --database archive.sqlite3 export export.json
+python -m rellune_importer.cli --database archive.sqlite3 backup archive.backup.sqlite3
 ```
 
 Fixtures in tests are sanitized and synthetic. Real exports must remain outside the repository.
+
+Stage 7 slice notes: the SQLite store is authoritative; FTS5 and export files
+are derived and rebuildable. Organization is account-scoped and many-to-many.
+Export format `1.0` is provider-independent and includes a loss report. Delete
+removes canonical rows and their search projection; raw-source retention is
+explicitly not enabled by the default importer.

@@ -56,7 +56,8 @@
 
 ## 7. MVP Implementation & Validation
 
-**Status:** In progress; local CLI and synthetic end-to-end validation are implemented.
+**Status:** In progress; slices E0 through E6 are implemented and covered by
+local synthetic integration tests. E7 release-gate hardening remains.
 
 - Implement import.
 - Implement persistence.
@@ -64,6 +65,18 @@
 - Implement project and tag management.
 - Implement export.
 - Test with real and large archives.
+
+### Stage 7 implementation status
+
+| Slice | Status | Delivered |
+|---|---|---|
+| E0/E1 | Complete | SQLite schema, transactions, persistence and migration baseline |
+| E2 | Complete | Durable import runs, duplicate-safe ChatGPT/Grok import |
+| E3 | Complete | FTS5 projection, lifecycle-safe search/browse, rebuild |
+| E4 | Complete | Account-scoped projects/tags, many-to-many organization and filters |
+| E5 | Complete | Deterministic canonical archive export v1.0 with loss report |
+| E6 | Complete (MVP default) | Canonical/index deletion and SQLite backup; raw retention remains opt-in boundary |
+| E7 | In progress | Release checklist, larger fixtures, migration/recovery gate |
 
 ## Working rules
 

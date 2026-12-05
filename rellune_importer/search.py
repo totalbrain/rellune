@@ -28,6 +28,8 @@ class SearchService:
         *,
         account_id: str = "local-account",
         provider: str | None = None,
+        project: str | None = None,
+        tag: str | None = None,
         limit: int = 20,
     ) -> list[SearchHit]:
         if not query.strip():
@@ -39,6 +41,12 @@ class SearchService:
         if provider is not None:
             clauses.append("provider = ?")
             params.append(provider)
+        if project is not None:
+            clauses.append("EXISTS (SELECT 1 FROM conversation_projects cp JOIN projects p ON p.local_id = cp.project_id WHERE cp.conversation_id = search_index.conversation_id AND p.name = ? AND p.lifecycle = 'active')")
+            params.append(project)
+        if tag is not None:
+            clauses.append("EXISTS (SELECT 1 FROM conversation_tags ct JOIN tags t ON t.local_id = ct.tag_id WHERE ct.conversation_id = search_index.conversation_id AND t.name = ? AND t.lifecycle = 'active')")
+            params.append(tag)
         params.append(min(limit, 100))
         rows = self.repository.connection.execute(
             f"""SELECT conversation_id, message_id, provider, title, role,

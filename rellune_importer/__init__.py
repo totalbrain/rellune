@@ -1,9 +1,11 @@
-"""Rellune stage 4: import and normalization."""
+"""Rellune local-first archive services."""
 
 from .models import Archive, ImportSummary
 from .pipeline import ImportPipeline
 from .persistence import SQLiteRepository
 from .search import SearchHit, SearchService
+from .organization import OrganizationService
+from .exporting import export_archive, export_json
 
-__all__ = ["Archive", "ImportPipeline", "ImportSummary", "SQLiteRepository", "SearchHit", "SearchService"]
+__all__ = ["Archive", "ImportPipeline", "ImportSummary", "SQLiteRepository", "SearchHit", "SearchService", "OrganizationService", "export_archive", "export_json"]
 

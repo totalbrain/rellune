@@ -319,6 +319,7 @@ class SQLiteRepository:
         return " ".join(values)
 
     def _index_message(self, conversation: Conversation, message: Message) -> None:
+        labels = self._conversation_labels(conversation.local_id)
         self.connection.execute(
             """INSERT INTO search_index
                (conversation_id, message_id, account_id, provider, lifecycle,
@@ -326,8 +327,74 @@ class SQLiteRepository:
                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (conversation.local_id, message.local_id, conversation.account_id,
              conversation.provider, conversation.lifecycle, conversation.title or "",
-             self._searchable_text(message), message.role, ""),
+             self._searchable_text(message), message.role, labels),
         )
+
+    def _conversation_labels(self, conversation_id: str) -> str:
+        rows = self.connection.execute(
+            """SELECT name FROM projects p JOIN conversation_projects cp ON cp.project_id = p.local_id
+               WHERE cp.conversation_id = ? AND p.lifecycle = 'active'
+               UNION ALL SELECT name FROM tags t JOIN conversation_tags ct ON ct.tag_id = t.local_id
+               WHERE ct.conversation_id = ? AND t.lifecycle = 'active' ORDER BY name""",
+            (conversation_id, conversation_id),
+        ).fetchall()
+        return " ".join(row[0] for row in rows)
+
+    def create_organization(self, kind: str, name: str, account_id: str = "local-account") -> str:
+        if kind not in {"project", "tag"} or not name.strip():
+            raise ValueError("organization kind must be project or tag and name must not be empty")
+        table = "projects" if kind == "project" else "tags"
+        local_id = f"{kind}:{account_id}:{name.strip().casefold()}"
+        self.connection.execute(
+            "INSERT OR IGNORE INTO accounts(local_id, display_name) VALUES (?, ?)",
+            (account_id, account_id),
+        )
+        self.connection.execute(
+            f"INSERT OR IGNORE INTO {table}(local_id, account_id, name) VALUES (?, ?, ?)",
+            (local_id, account_id, name.strip()),
+        )
+        self.connection.commit()
+        return local_id
+
+    def organize(self, conversation_id: str, *, project_ids=(), tag_ids=(), account_id: str = "local-account") -> dict:
+        with self.transaction():
+            row = self.connection.execute(
+                "SELECT 1 FROM conversations WHERE local_id = ? AND account_id = ? AND lifecycle = 'active'",
+                (conversation_id, account_id),
+            ).fetchone()
+            if row is None:
+                raise ValueError("conversation is not active in the selected account")
+            for project_id in project_ids:
+                if self.connection.execute("SELECT 1 FROM projects WHERE local_id = ? AND account_id = ? AND lifecycle = 'active'", (project_id, account_id)).fetchone() is None:
+                    raise ValueError(f"unknown project: {project_id}")
+                self.connection.execute("INSERT OR IGNORE INTO conversation_projects VALUES (?, ?)", (conversation_id, project_id))
+            for tag_id in tag_ids:
+                if self.connection.execute("SELECT 1 FROM tags WHERE local_id = ? AND account_id = ? AND lifecycle = 'active'", (tag_id, account_id)).fetchone() is None:
+                    raise ValueError(f"unknown tag: {tag_id}")
+                self.connection.execute("INSERT OR IGNORE INTO conversation_tags VALUES (?, ?)", (conversation_id, tag_id))
+            self.connection.execute("DELETE FROM search_index WHERE conversation_id = ?", (conversation_id,))
+            conversation = self.get_conversation(conversation_id)
+            assert conversation is not None
+            for message in conversation.messages:
+                self._index_message(conversation, message)
+        return {"conversation_id": conversation_id, "project_ids": list(project_ids), "tag_ids": list(tag_ids)}
+
+    def delete_data(self, *, conversation_id: str | None = None, account_id: str = "local-account") -> dict:
+        with self.transaction():
+            if conversation_id is None:
+                rows = self.connection.execute("SELECT local_id FROM conversations WHERE account_id = ?", (account_id,)).fetchall()
+                ids = [row[0] for row in rows]
+            else:
+                ids = [conversation_id] if self.connection.execute("SELECT 1 FROM conversations WHERE local_id = ? AND account_id = ?", (conversation_id, account_id)).fetchone() else []
+            for local_id in ids:
+                self.connection.execute("DELETE FROM search_index WHERE conversation_id = ?", (local_id,))
+                self.connection.execute("DELETE FROM conversations WHERE local_id = ?", (local_id,))
+        return {"conversations_deleted": len(ids), "retained_sources": 0, "failures": []}
+
+    def backup(self, destination: str | Path) -> None:
+        destination = str(destination)
+        escaped = destination.replace("'", "''")
+        self.connection.execute(f"VACUUM INTO '{escaped}'")
 
     def rebuild_search_index(self) -> int:
         """Recreate the derived FTS projection from active canonical records."""

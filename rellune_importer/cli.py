@@ -9,6 +9,8 @@ from typing import Any
 from .pipeline import ImportPipeline
 from .persistence import SQLiteRepository
 from .search import SearchService
+from .organization import OrganizationService
+from .exporting import export_json
 
 
 def _read_json(path: str) -> Any:
@@ -34,12 +36,28 @@ def build_parser() -> argparse.ArgumentParser:
     search_command.add_argument("--provider")
     search_command.add_argument("--account", default="local-account")
     search_command.add_argument("--limit", type=int, default=20)
+    search_command.add_argument("--project")
+    search_command.add_argument("--tag")
 
     browse_command = commands.add_parser("browse", help="Browse one canonical conversation")
     browse_command.add_argument("conversation_id")
 
     commands.add_parser("rebuild", help="Rebuild the FTS5 projection")
     commands.add_parser("validate", help="Validate canonical archive relationships")
+    project_command = commands.add_parser("project", help="Create a project")
+    project_command.add_argument("name")
+    tag_command = commands.add_parser("tag", help="Create a tag")
+    tag_command.add_argument("name")
+    organize_command = commands.add_parser("organize", help="Attach projects and tags to a conversation")
+    organize_command.add_argument("conversation_id")
+    organize_command.add_argument("--project-id", action="append", default=[])
+    organize_command.add_argument("--tag-id", action="append", default=[])
+    export_command = commands.add_parser("export", help="Export a deterministic canonical archive")
+    export_command.add_argument("output", nargs="?", help="Output JSON path; stdout when omitted")
+    delete_command = commands.add_parser("delete", help="Permanently delete an account or conversation")
+    delete_command.add_argument("--conversation-id")
+    backup_command = commands.add_parser("backup", help="Create a SQLite backup")
+    backup_command.add_argument("output")
     return parser
 
 
@@ -56,6 +74,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "search":
             hits = SearchService(repository).search(
                 args.query, account_id=args.account, provider=args.provider, limit=args.limit
+                , project=args.project, tag=args.tag
             )
             print(json.dumps([asdict(hit) for hit in hits], ensure_ascii=False, sort_keys=True))
             return 0
@@ -68,6 +87,29 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "rebuild":
             print(json.dumps({"indexed_messages": SearchService(repository).rebuild()}))
+            return 0
+        if args.command == "project":
+            print(json.dumps({"project_id": OrganizationService(repository).create_project(args.name)}))
+            return 0
+        if args.command == "tag":
+            print(json.dumps({"tag_id": OrganizationService(repository).create_tag(args.name)}))
+            return 0
+        if args.command == "organize":
+            print(json.dumps(OrganizationService(repository).organize(args.conversation_id, project_ids=args.project_id, tag_ids=args.tag_id)))
+            return 0
+        if args.command == "export":
+            content = export_json(repository)
+            if args.output:
+                Path(args.output).write_text(content + "\n", encoding="utf-8")
+            else:
+                print(content)
+            return 0
+        if args.command == "delete":
+            print(json.dumps(repository.delete_data(conversation_id=args.conversation_id)))
+            return 0
+        if args.command == "backup":
+            repository.backup(args.output)
+            print(json.dumps({"backup": args.output}))
             return 0
         errors = ImportPipeline(repository=repository).validate()
         print(json.dumps({"errors": errors}, ensure_ascii=False, sort_keys=True))
