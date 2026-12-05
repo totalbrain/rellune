@@ -31,6 +31,16 @@ The architecture must therefore:
 5. treat conversation content as untrusted data; and
 6. avoid adding integration complexity before a concrete use case exists.
 
+### Decision-state convention
+
+The documents use three distinct states:
+
+- **Current baseline:** Existing product commitments, including the ChatGPT/Grok MVP scope and the provider-independent model direction. These are the working constraints for implementation.
+- **Proposed decision:** Recommendations recorded in `docs/decisions/ADR-*.md`. They are not approved architecture decisions until explicitly reviewed.
+- **Open question:** A decision intentionally deferred because requirements, deployment, or validation evidence is not yet available.
+
+This document does not silently promote a proposed ADR to an approved decision.
+
 ## 3. Interoperability domains
 
 ### 3.1 Provider interoperability
