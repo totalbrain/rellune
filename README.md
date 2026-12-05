@@ -18,7 +18,17 @@ The MVP should establish a durable foundation for:
 
 ```text
 docs/
-  product-handoff.md   Project Rellune scope, MVP definition, and architecture direction
+  product/
+    Product-Definition.md
+  architecture/
+    System-Architecture.md
+    Canonical-Data-Model.md
+    Interoperability-Architecture.md
+    Import-Export-Architecture.md
+  decisions/
+    ADR-*.md
+  development/
+    MVP-Roadmap.md
 ```
 
 ## Status
@@ -27,4 +37,13 @@ Current phase: MVP planning and repository initialization.
 
 Initial providers: ChatGPT and Grok.
 
-See [docs/product-handoff.md](docs/product-handoff.md) for the product and engineering handoff.
+See [Product Definition](docs/product/Product-Definition.md) for the current scope and [Product & Engineering Handoff](docs/product-handoff.md) for the initial handoff.
+
+Architecture documents:
+
+- [Interoperability Architecture](docs/architecture/Interoperability-Architecture.md)
+- [System Architecture](docs/architecture/System-Architecture.md)
+- [Canonical Data Model](docs/architecture/Canonical-Data-Model.md)
+- [Import/Export Architecture](docs/architecture/Import-Export-Architecture.md)
+- [MVP Roadmap](docs/development/MVP-Roadmap.md)
+- [Architecture Decision Records](docs/decisions/)
