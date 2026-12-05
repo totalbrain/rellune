@@ -1,7 +1,7 @@
 # Rellune — Canonical Data Model
 
 **Status:** Current baseline
-**Decision status:** Implementation-ready MVP semantic contract; physical schema and technology remain open for stage 5
+**Decision status:** Implementation-ready MVP semantic contract; physical mapping is selected by Stage 5
 
 ## Design goals
 
@@ -146,4 +146,8 @@ Migrations operate on canonical records, are deterministic, are repeatable or sa
 
 ## Deferred implementation decisions
 
-The physical database mapping, exact branch representation details for each provider, multimodal storage backend, raw-source retention duration, and encryption mechanism remain implementation decisions for stages 4 and 5. They must preserve the baseline semantics above and be validated against sanitized ChatGPT and Grok fixtures before being treated as stable.
+The exact branch representation details for each provider, raw-source retention
+duration, and encryption mechanism remain implementation details. Stage 5 selects
+SQLite/FTS5 and an explicit managed-file retention boundary; these choices must
+preserve the baseline semantics above and be validated against sanitized ChatGPT
+and Grok fixtures before being treated as stable.

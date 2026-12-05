@@ -2,19 +2,22 @@ from __future__ import annotations
 
 import hashlib
 import json
+from contextlib import contextmanager
 from typing import Any, Iterable
 from uuid import uuid4
 
 from .adapters import Adapter, ChatGPTAdapter, GrokAdapter
 from .models import Archive, ImportSummary
+from .persistence import SQLiteRepository
 
 
 class ImportPipeline:
     """Incremental, provider-isolated import pipeline."""
 
-    def __init__(self, adapters: Iterable[Adapter] | None = None, archive: Archive | None = None):
+    def __init__(self, adapters: Iterable[Adapter] | None = None, archive: Archive | None = None, repository: SQLiteRepository | None = None):
         self.adapters = {adapter.provider: adapter for adapter in (adapters or (ChatGPTAdapter(), GrokAdapter()))}
-        self.archive = archive or Archive()
+        self.repository = repository
+        self.archive = archive or (repository.load_archive() if repository else Archive())
 
     def import_document(self, provider: str, document: Any, *, input_name: str = "input.json") -> ImportSummary:
         adapter = self.adapters.get(provider)
@@ -23,29 +26,47 @@ class ImportPipeline:
         fingerprint = hashlib.sha256(json.dumps(document, sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()
         run_id = str(uuid4())
         summary = ImportSummary(run_id, provider, fingerprint, adapter.version, "completed")
+        imported_conversations = []
+        imported_provenance = []
         try:
-            for index, parsed in enumerate(adapter.parse(document, run_id=run_id, fingerprint=fingerprint)):
-                conversation, provenance = parsed
-                summary.conversations_seen += 1
-                summary.warnings.extend(provenance.mapping_warnings)
-                duplicate = self._duplicate(conversation, fingerprint)
-                if duplicate:
-                    summary.conversations_duplicate += 1
-                    summary.warnings.append(f"duplicate conversation skipped: {conversation.source_id or conversation.local_id}")
-                    continue
-                if not conversation.title and not conversation.messages:
-                    summary.failures.append(f"conversations[{index}]: empty conversation")
-                    continue
-                self.archive.conversations.append(conversation)
-                self.archive.provenance.append(provenance)
-                summary.conversations_imported += 1
-                summary.messages_imported += len(conversation.messages)
+            transaction = self.repository.transaction() if self.repository else _null_transaction()
+            with transaction:
+                if self.repository:
+                    self.repository.prepare_import_run(summary)
+                for index, parsed in enumerate(adapter.parse(document, run_id=run_id, fingerprint=fingerprint)):
+                    conversation, provenance = parsed
+                    summary.conversations_seen += 1
+                    summary.warnings.extend(provenance.mapping_warnings)
+                    duplicate = self._duplicate(conversation, fingerprint)
+                    if duplicate:
+                        summary.conversations_duplicate += 1
+                        summary.warnings.append(f"duplicate conversation skipped: {conversation.source_id or conversation.local_id}")
+                        continue
+                    if not conversation.title and not conversation.messages:
+                        summary.failures.append(f"conversations[{index}]: empty conversation")
+                        continue
+                    if self.repository:
+                        self.repository.save_conversation(conversation, provenance)
+                        imported_conversations.append(conversation)
+                        imported_provenance.append(provenance)
+                    else:
+                        self.archive.conversations.append(conversation)
+                        self.archive.provenance.append(provenance)
+                    summary.conversations_imported += 1
+                    summary.messages_imported += len(conversation.messages)
         except (ValueError, TypeError, json.JSONDecodeError) as error:
             summary.status = "failed"
             summary.failures.append(f"archive-level error: {error}")
+        else:
+            self.archive.conversations.extend(imported_conversations)
+            self.archive.provenance.extend(imported_provenance)
+        if self.repository:
+            self.repository.save_import_summary(summary)
         return summary
 
     def _duplicate(self, conversation, fingerprint: str) -> bool:
+        if self.repository:
+            return self.repository.find_duplicate(conversation, fingerprint)
         for existing in self.archive.conversations:
             if existing.provider != conversation.provider or existing.account_id != conversation.account_id:
                 continue
@@ -75,4 +96,9 @@ class ImportPipeline:
                 if not message.content:
                     errors.append(f"message {message.local_id} has no content parts")
         return errors
+
+
+@contextmanager
+def _null_transaction():
+    yield
 

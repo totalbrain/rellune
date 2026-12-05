@@ -29,15 +29,23 @@ docs/
     ADR-*.md
   development/
     MVP-Roadmap.md
+    Stage-5-Technology-and-Runtime-Architecture.md
+    Stage-6-Development-Plan.md
 ```
 
 ## Status
 
-Current phase: stage 4 (import and normalization) implemented as a local Python package.
+Current phase: stage 6 (development plan) complete; stage 4 import and
+normalization is implemented as a local Python package, and stage 7
+implementation is ready to begin.
 
 Initial providers: ChatGPT and Grok.
 
 See [Product Definition](docs/product/Product-Definition.md) for the current scope and [Product & Engineering Handoff](docs/product-handoff.md) for the initial handoff.
+See [Stage 5 — Technology and runtime architecture](docs/development/Stage-5-Technology-and-Runtime-Architecture.md)
+for the selected local SQLite/FTS5 runtime and implementation boundaries.
+See [Stage 6 — Development plan](docs/development/Stage-6-Development-Plan.md)
+for the ordered epics, dependencies, acceptance criteria, and test plan.
 
 Architecture documents:
 

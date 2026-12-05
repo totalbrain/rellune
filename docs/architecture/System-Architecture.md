@@ -1,11 +1,15 @@
 # Rellune — System Architecture
 
 **Status:** Current baseline
-**Decision status:** Baseline for MVP implementation; implementation choices remain open where noted
+**Decision status:** Baseline for MVP implementation; Stage 5 selects the local runtime choices
 
 ## Scope
 
-This document defines the logical architecture baseline for the MVP. It does not select a programming language, database engine, UI framework, or hosting provider. The MVP is local-first: imported data and indexes are stored locally, and no remote service or public API is required.
+This document defines the logical architecture baseline for the MVP. The concrete
+technology and runtime selection is recorded in
+`docs/development/Stage-5-Technology-and-Runtime-Architecture.md` and ADR-007.
+The MVP is local-first: imported data and indexes are stored locally, and no
+remote service or public API is required.
 
 ## Logical flow
 

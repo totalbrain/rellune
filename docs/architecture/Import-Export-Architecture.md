@@ -1,7 +1,7 @@
 # Rellune — Import and Export Architecture
 
 **Status:** Current baseline
-**Decision status:** Baseline for MVP implementation; adapters not yet implemented
+**Decision status:** Baseline for MVP implementation; adapters implemented in stage 4
 
 ## Pipeline
 

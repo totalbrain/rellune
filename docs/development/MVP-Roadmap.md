@@ -35,6 +35,8 @@
 
 ## 5. Technology & Runtime Architecture
 
+**Status:** Selected for MVP implementation; see [Stage 5 — Technology and runtime architecture](Stage-5-Technology-and-Runtime-Architecture.md) and [ADR-007](../decisions/ADR-007-MVP-Local-Runtime.md).
+
 - Backend and frontend.
 - Database and search.
 - File/object storage.
@@ -43,6 +45,8 @@
 - Select the simplest architecture suitable for the MVP.
 
 ## 6. Development Plan
+
+**Status:** Complete; implementation-ready plan recorded in [Stage 6 — Development plan](Stage-6-Development-Plan.md).
 
 - Define epics and tasks.
 - Map dependency order.
