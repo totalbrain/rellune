@@ -33,7 +33,7 @@ docs/
 
 ## Status
 
-Current phase: MVP planning and repository initialization.
+Current phase: stage 4 (import and normalization) implemented as a local Python package.
 
 Initial providers: ChatGPT and Grok.
 
@@ -47,3 +47,22 @@ Architecture documents:
 - [Import/Export Architecture](docs/architecture/Import-Export-Architecture.md)
 - [MVP Roadmap](docs/development/MVP-Roadmap.md)
 - [Architecture Decision Records](docs/decisions/)
+
+## Stage 4 implementation
+
+The `rellune_importer` package implements the import/normalization boundary described in
+`docs/architecture/Import-Export-Architecture.md`:
+
+- `ChatGPTAdapter` and `GrokAdapter` keep provider parsing separate from the canonical model.
+- `ImportPipeline` computes an input fingerprint, assigns an import run identity, processes records incrementally, and returns actionable summaries.
+- Source identifiers, source records, unknown roles/content, and mapping warnings are preserved as provenance/extensions rather than silently discarded.
+- Conversation-level duplicate detection makes re-importing the same provider archive safe.
+- `ImportPipeline.validate()` checks normalized relationships and message ordering.
+
+Run the stage 4 tests from this directory with:
+
+```text
+python -m unittest discover -s tests -v
+```
+
+Fixtures in tests are sanitized and synthetic. Real exports must remain outside the repository.

@@ -24,6 +24,8 @@
 
 ## 4. Import & Normalization
 
+**Status:** Baseline implementation complete; validation against real sanitized exports remains before schema freeze.
+
 - Inspect the real ChatGPT export format.
 - Inspect the real Grok export format.
 - Design provider adapters.
