@@ -2,7 +2,8 @@
 
 ## GitHub Project
 
-The `Rellune Project` board is the source of truth for planned work. Use these
+The intended `Rellune Project` board is the source of truth for planned work.
+Until the board is created, issue #12 is the temporary tracking hub. Use these
 views and statuses:
 
 - **Backlog** — accepted but not scheduled.
