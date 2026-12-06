@@ -88,3 +88,42 @@ checks are recorded in [Stage 7 release checklist](Stage-7-Release-Checklist.md)
 - Automate execution wherever practical to minimize manual interaction.
 
 MCP and A2A remain outside the executable MVP unless the scope is explicitly changed through an ADR.
+
+## 8. Stage 8 — Product MVP
+
+**Target:** Turn the stable local core into a usable product surface.
+
+- Add an in-process application API and a small local HTTP API.
+- Add a minimal UI for import, search, browse, project/tag, export, and delete.
+- Surface warnings, provenance, migration state, and retention state.
+- Support multiple local archives and explicit account selection.
+- Improve backup/restore UX and document backup rotation.
+
+Acceptance criteria: a new user can install the package, import a sanitized
+ChatGPT or Grok export, search and organize it, export it, and restore it from
+backup without reading internal Python APIs.
+
+## 9. Stage 9 — Provider expansion
+
+**Target:** Expand coverage without weakening the canonical contract.
+
+- Add Claude, Gemini, and other providers behind isolated adapters.
+- Add shared adapter contract tests and a provider capability matrix.
+- Preserve branches, attachments, artifacts, and tool calls more completely.
+- Add sanitized provider fixtures and migration notes for each format.
+
+Acceptance criteria: each provider has documented capabilities, malformed-input
+behavior, deterministic identity rules, and the same privacy/test gates as the
+initial adapters.
+
+## 10. Stage 10 — Knowledge features
+
+**Target:** Make the archive useful as a user-owned knowledge base.
+
+- Conversation summarization and topic/entity extraction.
+- Project/tag suggestions with explicit user confirmation.
+- Optional semantic search and embeddings.
+- Knowledge graph projections and context packaging for other assistants.
+
+Acceptance criteria: derived knowledge is traceable to canonical messages,
+rebuildable, opt-in, privacy-aware, and never silently replaces source data.

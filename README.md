@@ -1,6 +1,12 @@
-# Rellune
+# Rellune — Local-First AI Conversation Archive
 
-Rellune is the codename for a provider-independent archive for preserving, organizing, searching, understanding, and eventually transferring AI conversation histories.
+Rellune is a local-first, privacy-aware, provider-independent AI conversation archive for importing, organizing, searching, exporting, and preserving ChatGPT and Grok conversation histories. It uses Python, SQLite, and FTS5 so users own the archive and can rebuild derived data without a hosted service.
+
+**Keywords:** AI conversation archive, ChatGPT export importer, Grok export importer, SQLite conversation search, FTS5, provider-independent archive, AI data portability, local-first knowledge archive.
+
+[![CI](https://github.com/totalbrain/rellune/actions/workflows/ci.yml/badge.svg)](https://github.com/totalbrain/rellune/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/totalbrain/rellune)](https://github.com/totalbrain/rellune/releases)
+[![License](https://img.shields.io/github/license/totalbrain/rellune)](LICENSE)
 
 ## MVP direction
 
@@ -93,3 +99,14 @@ Export format `1.0` is provider-independent and includes a loss report. Delete
 removes canonical rows and their search projection. Raw-source retention is
 opt-in, hash-addressed, size-limited, and stored below the managed directory.
 See [Stage 7 release checklist](docs/development/Stage-7-Release-Checklist.md).
+
+## Project management and contribution
+
+- [Development lifecycle](docs/DEVELOPMENT-LIFECYCLE.md) — branches, versioning, releases, and definition of done.
+- [Project governance](docs/PROJECT-GOVERNANCE.md) — GitHub Project statuses, fields, labels, and decision policy.
+- [Contributing guide](CONTRIBUTING.md) — setup, tests, privacy rules, and pull requests.
+- [Changelog](CHANGELOG.md) — release history.
+
+The current release is the local MVP baseline. The next roadmap is API/UI
+productization, provider expansion, and knowledge features; MCP/A2A and hosted
+multi-tenancy remain outside the MVP until an ADR changes that boundary.

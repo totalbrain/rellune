@@ -1,0 +1,23 @@
+name: Feature request
+description: Propose a documented, testable improvement
+title: "[Feature]: "
+labels: ["type:feature", "needs decision"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and user value
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Proposed scope and acceptance criteria
+    validations:
+      required: true
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Data, privacy, migration, and compatibility impact
+    validations:
+      required: true
