@@ -3,6 +3,17 @@
 All notable changes to Rellune are documented here. Releases follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.3] — 2026-12-06
+
+### Added
+
+- SEO and AI-search-friendly documentation guidance.
+- Accessible visual placeholders with descriptive SVG titles, descriptions,
+  Markdown alt text, and replacement instructions.
+- Wiki placeholder assets for architecture, canonical model, Project workflow,
+  and import/search flow.
+- Final branch synchronization and documentation audit.
+
 ## [0.1.2] — 2026-12-06
 
 ### Fixed
