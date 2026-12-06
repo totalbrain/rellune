@@ -3,6 +3,13 @@
 All notable changes to Rellune are documented here. Releases follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] — 2026-12-06
+
+### Fixed
+
+- Corrected the GitHub Project field creation flag in the authenticated
+  bootstrap script so rerunning it creates the intended custom fields.
+
 ## [0.1.1] — 2026-12-06
 
 ### Added

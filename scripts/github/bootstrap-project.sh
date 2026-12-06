@@ -102,9 +102,9 @@ create_field() {
   existing="$(gh project field-list "$PROJECT_NUMBER" --owner "$OWNER" --format json --limit 100 | jq -r --arg title "$title" '.fields[]? | select(.name == $title) | .id' | head -n1)"
   if [[ -z "$existing" || "$existing" == "null" ]]; then
     if [[ -n "$options" ]]; then
-      gh project field-create "$PROJECT_NUMBER" --owner "$OWNER" --title "$title" --data-type "$data_type" --single-select-options "$options" >/dev/null
+      gh project field-create "$PROJECT_NUMBER" --owner "$OWNER" --name "$title" --data-type "$data_type" --single-select-options "$options" >/dev/null
     else
-      gh project field-create "$PROJECT_NUMBER" --owner "$OWNER" --title "$title" --data-type "$data_type" >/dev/null
+      gh project field-create "$PROJECT_NUMBER" --owner "$OWNER" --name "$title" --data-type "$data_type" >/dev/null
     fi
   fi
 }
