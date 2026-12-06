@@ -8,6 +8,9 @@ Rellune is a local-first, privacy-aware, provider-independent AI conversation ar
 [![Latest release](https://img.shields.io/github/v/release/totalbrain/rellune)](https://github.com/totalbrain/rellune/releases)
 [![License](https://img.shields.io/github/license/totalbrain/rellune)](LICENSE)
 
+![Local-first Rellune architecture from provider adapters to SQLite and FTS5](docs/assets/architecture-overview.svg)
+*Figure: Placeholder for the Rellune architecture diagram; replace this SVG with a final diagram while preserving the alt text.*
+
 ## MVP direction
 
 The first release focuses on importing conversation exports from ChatGPT and Grok, normalizing them into a common model, and making the archive searchable and easy to browse.
@@ -106,6 +109,7 @@ See [Stage 7 release checklist](docs/development/Stage-7-Release-Checklist.md).
 - [Project governance](docs/PROJECT-GOVERNANCE.md) — GitHub Project statuses, fields, labels, and decision policy.
 - [Contributing guide](CONTRIBUTING.md) — setup, tests, privacy rules, and pull requests.
 - [Changelog](CHANGELOG.md) — release history.
+- [SEO and visual asset guide](docs/SEO-AND-VISUAL-ASSETS.md) — references, keywords, alt text, and image placeholders.
 
 The current release is the local MVP baseline. The next roadmap is API/UI
 productization, provider expansion, and knowledge features; MCP/A2A and hosted

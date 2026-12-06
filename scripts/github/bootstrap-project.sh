@@ -165,6 +165,19 @@ if [[ "$WIKI_ENABLED" == "1" ]]; then
     git -C "$wiki_dir" init -b master >/dev/null
     git -C "$wiki_dir" remote add origin "https://github.com/$REPO.wiki.git"
   fi
+  mkdir -p "$wiki_dir/assets"
+  cat > "$wiki_dir/assets/architecture-overview.svg" <<'SVG'
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" role="img" aria-labelledby="title desc"><title id="title">Rellune architecture overview placeholder</title><desc id="desc">Placeholder for provider adapters, canonical SQLite storage, and rebuildable FTS5 search.</desc></svg>
+SVG
+  cat > "$wiki_dir/assets/canonical-model.svg" <<'SVG'
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" role="img" aria-labelledby="title desc"><title id="title">Rellune canonical model placeholder</title><desc id="desc">Placeholder for conversations, messages, provenance, projects, and tags.</desc></svg>
+SVG
+  cat > "$wiki_dir/assets/project-workflow.svg" <<'SVG'
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" role="img" aria-labelledby="title desc"><title id="title">Rellune Project Kanban placeholder</title><desc id="desc">Placeholder for a screenshot of the RellunePrj GitHub Project workflow.</desc></svg>
+SVG
+  cat > "$wiki_dir/assets/import-search-flow.svg" <<'SVG'
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" role="img" aria-labelledby="title desc"><title id="title">Rellune import and search flow placeholder</title><desc id="desc">Placeholder for import, normalize, search, browse, export, and backup.</desc></svg>
+SVG
   cat > "$wiki_dir/Home.md" <<'WIKI'
 # Rellune — Local-First AI Conversation Archive
 
@@ -184,6 +197,9 @@ managed retention.
 
 Rellune is local-first: the canonical archive stays on the user's machine and
 derived search/export data can be rebuilt.
+
+![Local-first Rellune architecture from provider adapters to SQLite and FTS5](assets/architecture-overview.svg)
+*Figure: Replace this placeholder with a final architecture diagram.*
 WIKI
   cat > "$wiki_dir/Getting-Started.md" <<'WIKI'
 # Getting Started
@@ -212,6 +228,9 @@ rellune --database archive.sqlite3 backup archive.backup.sqlite3
 ```
 
 Never commit personal exports, tokens, or secrets.
+
+![Rellune import, normalize, search, browse, export, and backup flow](assets/import-search-flow.svg)
+*Figure: Replace this placeholder with a CLI or UI flow illustration.*
 WIKI
   cat > "$wiki_dir/Architecture-and-Data-Model.md" <<'WIKI'
 # Architecture and Data Model
@@ -222,6 +241,9 @@ own import, search, browse, organization, export, deletion, backup, restore,
 and retention boundaries.
 
 See the repository's architecture documents and ADRs for the durable contract.
+
+![Rellune canonical conversation, message, provenance, project, and tag model](assets/canonical-model.svg)
+*Figure: Replace this placeholder with a canonical data model diagram.*
 WIKI
   cat > "$wiki_dir/Development-and-Contribution.md" <<'WIKI'
 # Development and Contribution
@@ -233,6 +255,9 @@ pull request.
 
 Run `python -m unittest discover -s tests -v` and keep real exports out of git.
 Read `CONTRIBUTING.md`, `docs/DEVELOPMENT-LIFECYCLE.md`, and the Project board.
+
+![Rellune Project workflow from backlog through release](assets/project-workflow.svg)
+*Figure: Replace this placeholder with a Project Kanban screenshot.*
 WIKI
   cat > "$wiki_dir/Release-and-Versioning.md" <<'WIKI'
 # Release and Versioning
