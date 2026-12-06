@@ -101,6 +101,11 @@ if [[ -z "$PROJECT_NUMBER" || "$PROJECT_NUMBER" == "null" ]]; then
 fi
 echo "Project number: $PROJECT_NUMBER"
 
+gh project edit "$PROJECT_NUMBER" --owner "$OWNER" --visibility PUBLIC \
+  --description "Public roadmap and Kanban for Rellune: privacy-aware ChatGPT and Grok conversation archive, MVP validation, releases, and contributor work." \
+  --readme "RellunePrj public Kanban for Rellune. Current status: alpha technical preview. Issue #13 is the MVP gate for representative sanitized ChatGPT and Grok export validation. Keep private source exports outside GitHub; track only counts, warnings, hashes, and compatibility observations. See the repository README and contribution guide." \
+  >/dev/null || echo "Warning: could not configure project visibility/readme."
+
 echo "Linking project to repository"
 gh project link "$PROJECT_NUMBER" --owner "$OWNER" --repo "$REPO" >/dev/null 2>&1 || true
 

@@ -3,6 +3,14 @@
 All notable changes to Rellune are documented here. Releases follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.5] — 2026-12-06 — Public project governance
+
+### Changed
+
+- Made the authenticated bootstrap configure `RellunePrj` as a public project
+  with contributor-facing description and operating guidance.
+- Ensured the MVP validation issue is trackable in the public Kanban workflow.
+
 ## [0.1.4] — 2026-12-06 — Status correction and MVP validation gate
 
 ### Changed
