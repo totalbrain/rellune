@@ -110,3 +110,19 @@ See [Stage 7 release checklist](docs/development/Stage-7-Release-Checklist.md).
 The current release is the local MVP baseline. The next roadmap is API/UI
 productization, provider expansion, and knowledge features; MCP/A2A and hosted
 multi-tenancy remain outside the MVP until an ADR changes that boundary.
+
+## GitHub project bootstrap
+
+Repository owners can configure the public repository, SEO metadata, labels,
+milestones, the `RellunePrj` Project with table/Kanban/roadmap views, issue
+mapping, wiki pages, and stacked-PR support after authenticating the GitHub CLI:
+
+```bash
+gh auth login -h github.com
+gh auth setup-git
+MAKE_PUBLIC=1 ./scripts/github/bootstrap-project.sh
+```
+
+The script is safe to rerun for existing labels, milestones, project fields,
+views, and wiki pages. Review the generated Project and protect the stable
+branches in repository settings after running it.

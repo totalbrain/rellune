@@ -12,6 +12,7 @@
 Short-lived work branches use `feature/`, `fix/`, `docs/`, `test/`, or
 `chore/` prefixes and merge through pull requests. Direct pushes to `main`,
 `develop`, `alpha`, and `beta` should be disabled in repository settings.
+For dependent work, see the optional [stacked pull request workflow](STACKED-PR-WORKFLOW.md).
 
 ## Versioning
 
