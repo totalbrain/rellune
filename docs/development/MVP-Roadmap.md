@@ -56,8 +56,9 @@
 
 ## 7. MVP Implementation & Validation
 
-**Status:** Stage 7 implementation complete for the local MVP; release-gate
-checks are recorded in [Stage 7 release checklist](Stage-7-Release-Checklist.md).
+**Status:** Alpha technical preview. Stage 7 core implementation and synthetic
+release checks are complete, but MVP validation against real sanitized ChatGPT
+and Grok exports is still open; see [Real export validation](REAL-EXPORT-VALIDATION.md).
 
 - Implement import.
 - Implement persistence.
@@ -76,7 +77,7 @@ checks are recorded in [Stage 7 release checklist](Stage-7-Release-Checklist.md)
 | E4 | Complete | Account-scoped projects/tags, many-to-many organization and filters |
 | E5 | Complete | Deterministic canonical archive export v1.0 with loss report |
 | E6 | Complete (MVP default) | Canonical/index deletion and SQLite backup; raw retention remains opt-in boundary |
-| E7 | Complete | Release checklist, larger fixtures, migration/recovery, backup/restore and retention gate |
+| E7 | Prototype gate complete | Synthetic fixtures, migration/recovery, backup/restore, retention, and release scaffolding; real-export validation remains |
 
 ## Working rules
 

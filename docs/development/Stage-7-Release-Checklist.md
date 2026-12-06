@@ -1,6 +1,6 @@
 # Stage 7 — Release checklist
 
-**Status:** Complete for the local MVP baseline
+**Status:** Complete for the alpha technical preview; MVP release gate remains open
 
 ## Verified
 
@@ -16,6 +16,10 @@
 - [x] Malformed archive rollback leaves no partial canonical data.
 - [x] Large synthetic fixture: 200 conversations, 1,000 messages.
 - [x] Test suite passes with 13 tests.
+- [ ] Import and validate representative sanitized ChatGPT exports supplied outside the repository.
+- [ ] Import and validate representative sanitized Grok exports supplied outside the repository.
+- [ ] Compare preservation, warnings, timestamps, branches, artifacts, and duplicate behavior against source exports.
+- [ ] Approve the MVP readiness decision with evidence from both providers.
 
 ## Operational boundaries
 

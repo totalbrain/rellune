@@ -1,9 +1,9 @@
 # Rellune — Product Definition
 
-**Status:** MVP baseline
+**Status:** MVP target definition; implementation is currently an alpha technical preview
 **Version:** 1.0
 **Date:** December 5, 2026
-**Phase:** MVP planning / architecture baseline
+**Phase:** MVP planning and real-export validation
 
 ## Product summary
 

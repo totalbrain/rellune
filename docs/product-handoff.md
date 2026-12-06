@@ -2,7 +2,7 @@
 
 **Version:** 1.0  
 **Date:** December 4, 2026  
-**Phase:** MVP planning / repository initialization  
+**Phase:** Alpha technical preview / MVP validation pending
 **Initial providers:** ChatGPT and Grok
 
 ## Product summary

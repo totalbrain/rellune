@@ -3,7 +3,18 @@
 All notable changes to Rellune are documented here. Releases follow
 [Semantic Versioning](https://semver.org/).
 
-## [0.1.3] — 2026-12-06
+## [0.1.4] — 2026-12-06 — Status correction and MVP validation gate
+
+### Changed
+
+- Corrected release, roadmap, and package metadata to identify Rellune as an
+  alpha technical preview rather than a validated MVP.
+- Added the real sanitized ChatGPT/Grok export validation protocol and made it
+  the explicit MVP readiness gate.
+- Updated GitHub bootstrap milestone wording so project tracking does not claim
+  MVP readiness before provider evidence exists.
+
+## [0.1.3] — 2026-12-06 — Alpha technical preview
 
 ### Added
 
@@ -13,6 +24,9 @@ All notable changes to Rellune are documented here. Releases follow
 - Wiki placeholder assets for architecture, canonical model, Project workflow,
   and import/search flow.
 - Final branch synchronization and documentation audit.
+
+This is not the validated MVP. Real sanitized ChatGPT and Grok export
+validation is still required before claiming MVP readiness.
 
 ## [0.1.2] — 2026-12-06
 

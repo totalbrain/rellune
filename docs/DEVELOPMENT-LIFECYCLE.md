@@ -4,10 +4,10 @@
 
 | Branch | Purpose | Stability |
 |---|---|---|
-| `main` | Production-ready releases and protected baseline | Stable |
+| `main` | Published alpha/validated releases; stable only after the MVP gate | Alpha until validated |
 | `develop` | Integration branch for the next release | Development |
 | `alpha` | Early experimental preview from `develop` | Unstable |
-| `beta` | Release candidate validation | Feature-frozen |
+| `beta` | Feature-frozen candidate after real-export validation | Candidate |
 
 Short-lived work branches use `feature/`, `fix/`, `docs/`, `test/`, or
 `chore/` prefixes and merge through pull requests. Direct pushes to `main`,

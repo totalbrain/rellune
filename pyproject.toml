@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rellune-importer"
-version = "0.1.3"
+version = "0.1.4"
 description = "Local-first, provider-independent archive for ChatGPT and Grok conversations"
 readme = "README.md"
 license = {file = "LICENSE"}
 keywords = ["AI", "conversation archive", "ChatGPT export", "Grok export", "SQLite", "FTS5", "data portability"]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",

@@ -78,7 +78,15 @@ create_milestone() {
       gh api --method POST "repos/$REPO/milestones" --input - >/dev/null
   fi
 }
-create_milestone "v0.1.0 — Local MVP" "Stage 7 local-first MVP: import, persistence, search, organization, export, deletion, backup, restore, migration, and retention."
+# Keep the first milestone honest: the current implementation is an alpha
+# technical preview until real sanitized ChatGPT and Grok exports pass the MVP gate.
+legacy_milestone="$(gh api "repos/$REPO/milestones?state=all&per_page=100" --paginate --jq '.[] | select(.title == "v0.1.0 — Local MVP") | .number' | head -n1 || true)"
+if [[ -n "$legacy_milestone" ]]; then
+  gh api --method PATCH "repos/$REPO/milestones/$legacy_milestone" \
+    -f title="v0.1.0 — Prototype baseline" \
+    -f description="Alpha technical preview baseline. Real sanitized ChatGPT and Grok export validation is still required before claiming MVP readiness." >/dev/null
+fi
+create_milestone "v0.1.0 — Prototype baseline" "Alpha technical preview baseline. Real sanitized ChatGPT and Grok export validation is still required before claiming MVP readiness."
 create_milestone "Stage 7.1 — Release hardening" "Benchmark thresholds, recovery gates, security checks, and operational documentation."
 create_milestone "Stage 8 — Product MVP" "Local API, minimal UI, multi-archive support, and backup/retention UX."
 create_milestone "Stage 9 — Provider expansion" "Adapter contracts, capability matrix, Claude, Gemini, and further providers."
@@ -111,7 +119,7 @@ create_field() {
 create_field "Priority" "SINGLE_SELECT" "P0,P1,P2,P3"
 create_field "Stage" "SINGLE_SELECT" "7.1,8,9,10"
 create_field "Area" "SINGLE_SELECT" "Import,Persistence,Search,Organization,Export,Privacy,CLI,CI,Docs"
-create_field "Target" "SINGLE_SELECT" "v0.1.0,Stage 7.1,Stage 8,Stage 9,Stage 10"
+create_field "Target" "SINGLE_SELECT" "Alpha preview,Stage 7.1 MVP validation,Stage 8,Stage 9,Stage 10"
 create_field "Size" "SINGLE_SELECT" "XS,S,M,L,XL"
 
 USER_ID="$(gh api user --jq '.id')"

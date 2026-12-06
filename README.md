@@ -11,11 +11,11 @@ Rellune is a local-first, privacy-aware, provider-independent AI conversation ar
 ![Local-first Rellune architecture from provider adapters to SQLite and FTS5](docs/assets/architecture-overview.svg)
 *Figure: Placeholder for the Rellune architecture diagram; replace this SVG with a final diagram while preserving the alt text.*
 
-## MVP direction
+## MVP target
 
 The first release focuses on importing conversation exports from ChatGPT and Grok, normalizing them into a common model, and making the archive searchable and easy to browse.
 
-The MVP should establish a durable foundation for:
+The planned MVP should establish a durable foundation for:
 
 - conversation portability and user-owned exports;
 - cross-provider search and filtering;
@@ -44,9 +44,11 @@ docs/
 
 ## Status
 
-Current phase: stage 7 implementation and validation complete; durable import,
-FTS5 search/browse/rebuild, organization, versioned export, deletion,
-backup/restore, migration, and opt-in managed retention are implemented.
+Current phase: **alpha technical preview**. The local service foundation,
+synthetic fixtures, CLI, project governance, and release automation are
+implemented. Rellune is not yet a validated MVP because real sanitized
+ChatGPT and Grok exports have not passed the full import, preservation,
+duplicate, warning, and round-trip validation gate.
 
 Initial providers: ChatGPT and Grok.
 
@@ -94,7 +96,9 @@ python -m rellune_importer.cli --database archive.sqlite3 restore archive.backup
 python -m rellune_importer.cli --database archive.sqlite3 retain sanitized-export.json
 ```
 
-Fixtures in tests are sanitized and synthetic. Real exports must remain outside the repository.
+Fixtures in tests are sanitized and synthetic. Real exports must remain outside
+the repository. The next MVP gate is documented in
+[Real export validation](docs/development/REAL-EXPORT-VALIDATION.md).
 
 Stage 7 notes: the SQLite store is authoritative; FTS5 and export files are
 derived and rebuildable. Organization is account-scoped and many-to-many.
@@ -111,9 +115,11 @@ See [Stage 7 release checklist](docs/development/Stage-7-Release-Checklist.md).
 - [Changelog](CHANGELOG.md) — release history.
 - [SEO and visual asset guide](docs/SEO-AND-VISUAL-ASSETS.md) — references, keywords, alt text, and image placeholders.
 
-The current release is the local MVP baseline. The next roadmap is API/UI
-productization, provider expansion, and knowledge features; MCP/A2A and hosted
-multi-tenancy remain outside the MVP until an ADR changes that boundary.
+The current release is an alpha technical preview, not the finished MVP. The
+next milestone is real-export validation; only after that gate passes should
+API/UI productization, provider expansion, and knowledge features be treated as
+post-MVP work. MCP/A2A and hosted multi-tenancy remain outside the MVP until an
+ADR changes that boundary.
 
 ## GitHub project bootstrap
 

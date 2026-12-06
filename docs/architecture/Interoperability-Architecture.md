@@ -20,7 +20,11 @@ The MVP remains limited to ChatGPT and Grok import, normalization, search, brows
 
 ## 2. Baseline and constraints
 
-The current repository is in MVP planning and repository initialization. Existing documents establish product direction and architecture intent, but do not establish an implemented canonical schema, provider adapter, API, authentication mechanism, storage architecture, or protocol integration.
+The current repository is an alpha technical preview. The documents establish
+the MVP direction and architecture intent, while the implementation is being
+validated against representative sanitized ChatGPT and Grok exports. Real
+export evidence is required before the canonical schema and provider contracts
+can be treated as an MVP compatibility guarantee.
 
 The architecture must therefore:
 
