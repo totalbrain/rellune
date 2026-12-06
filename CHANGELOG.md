@@ -3,6 +3,16 @@
 All notable changes to Rellune are documented here. Releases follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] — 2026-12-06
+
+### Added
+
+- Authenticated GitHub bootstrap script for repository metadata, SEO topics,
+  labels, milestones, Projects fields/views, issue mapping, wiki pages, and
+  stacked pull request support.
+- Contributor governance, branching, release, and project-management guides.
+- GitHub issue/PR templates, Dependabot, CI, and tag-driven package release.
+
 ## [0.1.0] — 2026-12-06
 
 ### Added
