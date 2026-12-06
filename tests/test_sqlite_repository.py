@@ -56,7 +56,7 @@ class SQLiteRepositoryTests(unittest.TestCase):
             )
         }
         self.assertTrue({"accounts", "conversations", "messages", "content_parts", "provenance", "import_runs"} <= tables)
-        self.assertEqual(repository.connection.execute("SELECT version FROM schema_version ORDER BY version DESC").fetchone()[0], 2)
+        self.assertEqual(repository.connection.execute("SELECT version FROM schema_version ORDER BY version DESC").fetchone()[0], 3)
         self.assertTrue(repository.connection.execute(
             "SELECT 1 FROM sqlite_master WHERE name = 'search_index'"
         ).fetchone())

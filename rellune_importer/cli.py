@@ -58,6 +58,13 @@ def build_parser() -> argparse.ArgumentParser:
     delete_command.add_argument("--conversation-id")
     backup_command = commands.add_parser("backup", help="Create a SQLite backup")
     backup_command.add_argument("output")
+    restore_command = commands.add_parser("restore", help="Restore a SQLite backup")
+    restore_command.add_argument("source")
+    restore_command.add_argument("output")
+    retain_command = commands.add_parser("retain", help="Retain a source file under the managed archive directory")
+    retain_command.add_argument("input")
+    purge_command = commands.add_parser("purge-source", help="Purge a retained source by reference")
+    purge_command.add_argument("source_ref")
     return parser
 
 
@@ -110,6 +117,17 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "backup":
             repository.backup(args.output)
             print(json.dumps({"backup": args.output}))
+            return 0
+        if args.command == "restore":
+            SQLiteRepository.restore(args.source, args.output)
+            print(json.dumps({"restored": args.output}))
+            return 0
+        if args.command == "retain":
+            content = Path(args.input).read_bytes()
+            print(json.dumps(repository.retain_source(content), ensure_ascii=False, sort_keys=True))
+            return 0
+        if args.command == "purge-source":
+            print(json.dumps({"purged": repository.purge_source(args.source_ref)}))
             return 0
         errors = ImportPipeline(repository=repository).validate()
         print(json.dumps({"errors": errors}, ensure_ascii=False, sort_keys=True))

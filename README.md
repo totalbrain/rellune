@@ -35,9 +35,9 @@ docs/
 
 ## Status
 
-Current phase: stage 7 implementation and validation; slices through E6 are
-implemented: durable import, FTS5 search/browse/rebuild, organization,
-versioned export, deletion, and local backup.
+Current phase: stage 7 implementation and validation complete; durable import,
+FTS5 search/browse/rebuild, organization, versioned export, deletion,
+backup/restore, migration, and opt-in managed retention are implemented.
 
 Initial providers: ChatGPT and Grok.
 
@@ -81,12 +81,15 @@ python -m rellune_importer.cli --database archive.sqlite3 rebuild
 python -m rellune_importer.cli --database archive.sqlite3 project "Launch"
 python -m rellune_importer.cli --database archive.sqlite3 export export.json
 python -m rellune_importer.cli --database archive.sqlite3 backup archive.backup.sqlite3
+python -m rellune_importer.cli --database archive.sqlite3 restore archive.backup.sqlite3 restored.sqlite3
+python -m rellune_importer.cli --database archive.sqlite3 retain sanitized-export.json
 ```
 
 Fixtures in tests are sanitized and synthetic. Real exports must remain outside the repository.
 
-Stage 7 slice notes: the SQLite store is authoritative; FTS5 and export files
-are derived and rebuildable. Organization is account-scoped and many-to-many.
+Stage 7 notes: the SQLite store is authoritative; FTS5 and export files are
+derived and rebuildable. Organization is account-scoped and many-to-many.
 Export format `1.0` is provider-independent and includes a loss report. Delete
-removes canonical rows and their search projection; raw-source retention is
-explicitly not enabled by the default importer.
+removes canonical rows and their search projection. Raw-source retention is
+opt-in, hash-addressed, size-limited, and stored below the managed directory.
+See [Stage 7 release checklist](docs/development/Stage-7-Release-Checklist.md).

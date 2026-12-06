@@ -56,8 +56,8 @@
 
 ## 7. MVP Implementation & Validation
 
-**Status:** In progress; slices E0 through E6 are implemented and covered by
-local synthetic integration tests. E7 release-gate hardening remains.
+**Status:** Stage 7 implementation complete for the local MVP; release-gate
+checks are recorded in [Stage 7 release checklist](Stage-7-Release-Checklist.md).
 
 - Implement import.
 - Implement persistence.
@@ -76,7 +76,7 @@ local synthetic integration tests. E7 release-gate hardening remains.
 | E4 | Complete | Account-scoped projects/tags, many-to-many organization and filters |
 | E5 | Complete | Deterministic canonical archive export v1.0 with loss report |
 | E6 | Complete (MVP default) | Canonical/index deletion and SQLite backup; raw retention remains opt-in boundary |
-| E7 | In progress | Release checklist, larger fixtures, migration/recovery gate |
+| E7 | Complete | Release checklist, larger fixtures, migration/recovery, backup/restore and retention gate |
 
 ## Working rules
 

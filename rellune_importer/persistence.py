@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
@@ -9,7 +10,7 @@ from typing import Iterator
 from .models import Archive, ContentPart, Conversation, Message, Provenance
 
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 
 def _json(value: object) -> str:
@@ -25,8 +26,10 @@ def _loads(value: str | None, default):
 class SQLiteRepository:
     """Authoritative SQLite persistence for the local MVP archive."""
 
-    def __init__(self, path: str | Path):
+    def __init__(self, path: str | Path, *, retention_dir: str | Path | None = None, max_source_size: int = 50 * 1024 * 1024):
         self.path = str(path)
+        self.retention_dir = Path(retention_dir) if retention_dir else (Path(self.path).parent / "sources" if self.path != ":memory:" else Path.cwd() / ".rellune-sources")
+        self.max_source_size = max_source_size
         self.connection = sqlite3.connect(self.path)
         self.connection.row_factory = sqlite3.Row
         self.connection.execute("PRAGMA foreign_keys = ON")
@@ -169,6 +172,14 @@ class SQLiteRepository:
                 created_at TEXT,
                 source_id TEXT,
                 extensions_json TEXT NOT NULL DEFAULT '{}'
+            );
+            CREATE TABLE IF NOT EXISTS retained_sources (
+                source_ref TEXT PRIMARY KEY,
+                relative_path TEXT NOT NULL UNIQUE,
+                size_bytes INTEGER NOT NULL,
+                integrity_hash TEXT NOT NULL,
+                retention_state TEXT NOT NULL DEFAULT 'retained',
+                created_at TEXT NOT NULL DEFAULT (datetime('now'))
             );
             CREATE INDEX IF NOT EXISTS idx_conversations_account_lifecycle
                 ON conversations(account_id, lifecycle);
@@ -395,6 +406,59 @@ class SQLiteRepository:
         destination = str(destination)
         escaped = destination.replace("'", "''")
         self.connection.execute(f"VACUUM INTO '{escaped}'")
+
+    @staticmethod
+    def restore(source: str | Path, destination: str | Path) -> None:
+        """Restore a SQLite backup without copying WAL sidecars manually."""
+        source_connection = sqlite3.connect(str(source))
+        destination_connection = sqlite3.connect(str(destination))
+        try:
+            source_connection.backup(destination_connection)
+            destination_connection.commit()
+        finally:
+            destination_connection.close()
+            source_connection.close()
+
+    def retain_source(self, content: bytes, *, source_ref: str | None = None) -> dict:
+        """Store raw source below the managed directory using an opaque hash name."""
+        if not isinstance(content, bytes):
+            raise TypeError("retained source must be bytes")
+        if len(content) > self.max_source_size:
+            raise ValueError(f"retained source exceeds {self.max_source_size} bytes")
+        digest = hashlib.sha256(content).hexdigest()
+        opaque_ref = source_ref or f"sha256:{digest}"
+        self.retention_dir.mkdir(parents=True, exist_ok=True)
+        target = (self.retention_dir / digest).resolve()
+        root = self.retention_dir.resolve()
+        if root not in target.parents:
+            raise ValueError("retention path escapes managed directory")
+        if not target.exists():
+            temporary = target.with_suffix(".tmp")
+            temporary.write_bytes(content)
+            temporary.replace(target)
+        self.connection.execute(
+            """INSERT OR REPLACE INTO retained_sources
+               (source_ref, relative_path, size_bytes, integrity_hash, retention_state)
+               VALUES (?, ?, ?, ?, 'retained')""",
+            (opaque_ref, target.relative_to(root).as_posix(), len(content), digest),
+        )
+        self.connection.commit()
+        return {"source_ref": opaque_ref, "size_bytes": len(content), "integrity_hash": digest}
+
+    def purge_source(self, source_ref: str) -> bool:
+        row = self.connection.execute("SELECT relative_path FROM retained_sources WHERE source_ref = ?", (source_ref,)).fetchone()
+        if row is None:
+            return False
+        target = (self.retention_dir / row["relative_path"]).resolve()
+        root = self.retention_dir.resolve()
+        if root in target.parents and target.exists():
+            target.unlink()
+        self.connection.execute("DELETE FROM retained_sources WHERE source_ref = ?", (source_ref,))
+        self.connection.commit()
+        return True
+
+    def retained_sources(self) -> list[dict]:
+        return [dict(row) for row in self.connection.execute("SELECT * FROM retained_sources ORDER BY source_ref")]
 
     def rebuild_search_index(self) -> int:
         """Recreate the derived FTS projection from active canonical records."""
