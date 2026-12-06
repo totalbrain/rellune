@@ -121,8 +121,10 @@ mapping, wiki pages, and stacked-PR support after authenticating the GitHub CLI:
 gh auth login -h github.com
 gh auth setup-git
 MAKE_PUBLIC=1 ./scripts/github/bootstrap-project.sh
+./scripts/github/protect-branches.sh
 ```
 
-The script is safe to rerun for existing labels, milestones, project fields,
-views, and wiki pages. Review the generated Project and protect the stable
-branches in repository settings after running it.
+The bootstrap script is safe to rerun for existing labels, milestones, project
+fields, views, and wiki pages. Run `protect-branches.sh` after bootstrap to
+require pull requests, code-owner review, CI checks, linear history, and to
+disable force-push and branch deletion on the release branches.
